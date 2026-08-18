@@ -1,0 +1,10 @@
+{
+  "/page": "app/page.js",
+  "/icon/[[...__metadata_id__]]/route": "app/icon/[[...__metadata_id__]]/route.js",
+  "/not-found": "app/not-found.js",
+  "/gallery/page": "app/gallery/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/faculty/page": "app/faculty/page.js",
+  "/admissions/page": "app/admissions/page.js",
+  "/news/page": "app/news/page.js"
+}

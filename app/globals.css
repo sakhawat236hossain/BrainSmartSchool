@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 210 45% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 45% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 45% 10%;
+    --primary: 205 72% 21%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 205 72% 21%;
+    --secondary-foreground: 40 33% 98%;
+    --muted: 210 30% 96%;
+    --muted-foreground: 210 15% 40%;
+    --accent: 41 64% 53%;
+    --accent-foreground: 210 45% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 41 64% 53%;
+    --chart-1: 205 72% 21%;
+    --chart-2: 41 64% 53%;
+    --chart-3: 173 58% 39%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 210 45% 8%;
+    --foreground: 210 30% 96%;
+    --card: 210 38% 12%;
+    --card-foreground: 210 30% 96%;
+    --popover: 210 38% 12%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 205 58% 62%;
+    --primary-foreground: 210 45% 8%;
+    --secondary: 210 32% 18%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 210 28% 17%;
+    --muted-foreground: 210 18% 70%;
+    --accent: 41 70% 58%;
+    --accent-foreground: 210 45% 8%;
+    --destructive: 0 68% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 26% 23%;
+    --input: 210 26% 23%;
+    --ring: 41 70% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .container-px {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  .container-page {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-py {
+    @apply py-16 md:py-24;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep the existing navy utility palette readable when the site theme is dark.
+   Most content components use these utilities for cards, surfaces, and copy. */
+@layer utilities {
+  .dark .bg-white {
+    background-color: hsl(var(--card));
+  }
+
+  .dark .bg-white\/70 {
+    background-color: hsl(var(--card) / 0.7);
+  }
+
+  .dark .bg-white\/90 {
+    background-color: hsl(var(--card) / 0.9);
+  }
+
+  .dark .bg-navy-50,
+  .dark .bg-navy-50\/50,
+  .dark .bg-navy-50\/60 {
+    background-color: hsl(var(--muted));
+  }
+
+  .dark .bg-navy-100 {
+    background-color: hsl(var(--secondary));
+  }
+
+  .dark .border-navy-100,
+  .dark .border-navy-200 {
+    border-color: hsl(var(--border));
+  }
+
+  .dark .text-navy-800,
+  .dark .text-navy-700,
+  .dark .text-navy-700\/70,
+  .dark .hover\:text-navy-800:hover,
+  .dark .group:hover .group-hover\:text-navy-900 {
+    color: hsl(var(--foreground));
+  }
+
+  .dark .text-navy-600,
+  .dark .text-navy-500,
+  .dark .text-navy-400 {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .dark .hover\:bg-navy-50:hover,
+  .dark .hover\:bg-navy-50\/60:hover,
+  .dark .hover\:bg-navy-100:hover {
+    background-color: hsl(var(--secondary));
+  }
+}
